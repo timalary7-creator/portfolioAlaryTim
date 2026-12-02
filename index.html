@@ -1,1 +1,1038 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tim Alary | Portfolio GEII</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+    --bg:#08111f;
+    --surface:#101e31;
+    --surface2:#14253b;
+    --text:#edf5ff;
+    --muted:#9aadc3;
+    --accent:#27d6e8;
+    --accent2:#568bff;
+    --border:rgba(255,255,255,.09);
+    --shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+[data-theme="light"] {
+    --bg:#f1f6fc;
+    --surface:#ffffff;
+    --surface2:#e7f0fa;
+    --text:#102039;
+    --muted:#64758b;
+    --accent:#008da8;
+    --accent2:#426fe0;
+    --border:rgba(15,35,60,.12);
+    --shadow:0 15px 35px rgba(30,60,90,.08);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    transition:background .25s,color .25s,border .25s;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    min-height:100vh;
+}
+
+a {color:inherit;text-decoration:none;}
+button {font-family:inherit;}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar {
+    max-width:1200px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo {
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:23px;
+    letter-spacing:-1px;
+}
+
+.logo span {color:var(--accent);}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a {
+    color:var(--muted);
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.nav-links a:hover,.nav-links a.active {
+    color:var(--accent);
+}
+
+.nav-actions {display:flex;gap:10px;}
+
+.icon-btn {
+    width:39px;
+    height:39px;
+    border-radius:11px;
+    border:1px solid var(--border);
+    color:var(--text);
+    background:var(--surface);
+    cursor:pointer;
+}
+
+.menu-btn {display:none;}
+
+main {
+    max-width:1150px;
+    margin:auto;
+    padding:0 25px;
+}
+
+section {
+    display:none;
+    padding:85px 0;
+    min-height:75vh;
+    animation:appear .45s ease;
+}
+
+section.active {display:block;}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(12px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.eyebrow {
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+h1,h2,h3 {
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.hero {
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:65px;
+    min-height:650px;
+}
+
+.hero h1 {
+    font-size:clamp(43px,6vw,76px);
+    line-height:1.08;
+    letter-spacing:-3px;
+    margin-bottom:25px;
+}
+
+.gradient {
+    background:linear-gradient(100deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.8;
+    max-width:600px;
+    margin-bottom:30px;
+}
+
+.buttons {display:flex;gap:14px;flex-wrap:wrap;}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 22px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    border:1px solid var(--border);
+}
+
+.btn-primary {
+    background:var(--accent);
+    color:#071321;
+    border-color:var(--accent);
+}
+
+.btn-secondary {
+    background:var(--surface);
+    color:var(--text);
+}
+
+.btn:hover {transform:translateY(-3px);}
+
+.hero-visual {
+    height:390px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:
+    radial-gradient(circle at 50% 40%,rgba(39,214,232,.18),transparent 55%),
+    var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.circuit {
+    width:230px;
+    height:230px;
+    border:1px solid rgba(39,214,232,.5);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 0 70px rgba(39,214,232,.12);
+}
+
+.circuit:before,.circuit:after {
+    content:"";
+    position:absolute;
+    border:1px dashed rgba(39,214,232,.45);
+    border-radius:50%;
+}
+
+.circuit:before {inset:-25px;}
+.circuit:after {inset:-50px;}
+
+.circuit i {
+    color:var(--accent);
+    font-size:95px;
+}
+
+.float-tag {
+    position:absolute;
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 15px;
+    font-size:12px;
+    font-weight:700;
+    box-shadow:var(--shadow);
+}
+
+.tag-one {top:35px;left:20px;}
+.tag-two {bottom:35px;right:20px;}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin:30px 0 0;
+}
+
+.stat {
+    padding:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.stat strong {
+    display:block;
+    color:var(--accent);
+    font-size:24px;
+    font-family:'Space Grotesk';
+}
+
+.stat span {font-size:12px;color:var(--muted);}
+
+.section-heading {margin-bottom:40px;}
+
+.section-heading h1 {
+    font-size:clamp(34px,5vw,48px);
+    margin-bottom:12px;
+    letter-spacing:-1.5px;
+}
+
+.section-heading p {
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card {
+    padding:26px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+.card:hover {
+    transform:translateY(-6px);
+    border-color:var(--accent);
+}
+
+.card-icon {
+    width:49px;
+    height:49px;
+    border-radius:14px;
+    background:rgba(39,214,232,.1);
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+    margin-bottom:22px;
+}
+
+.card h3 {font-size:19px;margin-bottom:12px;}
+
+.card p {
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+}
+
+.card .more {
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+    display:inline-block;
+    margin-top:20px;
+}
+
+.pill {
+    display:inline-block;
+    font-size:11px;
+    color:var(--accent);
+    background:rgba(39,214,232,.1);
+    padding:7px 10px;
+    border-radius:7px;
+    margin-bottom:14px;
+    font-weight:700;
+}
+
+.timeline {
+    border-left:2px solid var(--border);
+    margin-left:12px;
+    padding-left:30px;
+}
+
+.timeline-item {
+    position:relative;
+    margin-bottom:40px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:15px;
+}
+
+.timeline-item:before {
+    content:"";
+    position:absolute;
+    left:-39px;
+    top:30px;
+    width:14px;
+    height:14px;
+    background:var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 0 5px var(--bg);
+}
+
+.date {
+    color:var(--accent);
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.timeline-item h3 {margin-bottom:10px;}
+.timeline-item p {color:var(--muted);line-height:1.7;}
+
+.profile-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:30px;
+}
+
+.info-box {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:25px;
+}
+
+.info-box h3 {margin-bottom:17px;}
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+
+.info-row:last-child {border:0;}
+.info-row span:first-child {color:var(--muted);}
+
+.skills-layout {
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:25px;
+}
+
+.skill-tabs {display:flex;flex-direction:column;gap:10px;}
+
+.skill-tab {
+    background:var(--surface);
+    color:var(--muted);
+    border:1px solid var(--border);
+    padding:16px;
+    border-radius:12px;
+    text-align:left;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.skill-tab.active {
+    background:rgba(39,214,232,.1);
+    border-color:var(--accent);
+    color:var(--accent);
+}
+
+.skill-content {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:30px;
+}
+
+.skill-content h3 {font-size:23px;margin-bottom:10px;}
+
+.skill-content>p {
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.skill-list {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.skill-item {
+    padding:17px;
+    background:var(--surface2);
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.skill-item i {color:var(--accent);}
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(8px);
+    z-index:300;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show {display:flex;}
+
+.modal-content {
+    max-width:750px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:35px;
+    position:relative;
+}
+
+.close {
+    position:absolute;
+    top:18px;
+    right:18px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.modal-content h2 {font-size:28px;margin-bottom:20px;}
+.modal-content h3 {margin:25px 0 12px;color:var(--accent);}
+.modal-content p,.modal-content li {color:var(--muted);line-height:1.8;}
+.modal-content ul {padding-left:20px;}
+.modal-content li {margin-bottom:7px;}
+
+.project-details {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.detail {
+    background:var(--surface);
+    padding:16px;
+    border-radius:12px;
+}
+
+.detail strong {
+    display:block;
+    color:var(--accent);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+footer {
+    border-top:1px solid var(--border);
+    padding:35px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+}
+
+@media(max-width:850px) {
+    .hero {grid-template-columns:1fr;gap:40px;padding:60px 0;}
+    .hero-visual {height:320px;}
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        right:0;
+        background:var(--bg);
+        padding:25px;
+        flex-direction:column;
+        border-bottom:1px solid var(--border);
+    }
+    .nav-links.open {display:flex;}
+    .menu-btn {display:block;}
+}
+
+@media(max-width:650px) {
+    main {padding:0 18px;}
+    section {padding:55px 0;}
+    .profile-grid,.skills-layout {grid-template-columns:1fr;}
+    .skill-tabs {flex-direction:row;flex-wrap:wrap;}
+    .skill-tab {flex:1;min-width:100px;text-align:center;}
+    .skill-list {grid-template-columns:1fr;}
+    .stats {grid-template-columns:1fr;}
+    .project-details {grid-template-columns:1fr;}
+    .hero h1 {letter-spacing:-2px;}
+    .modal-content {padding:25px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+<a class="logo" onclick="showPage('home')">TIM<span>.</span></a>
+
+<nav class="nav-links" id="nav">
+<a onclick="showPage('home')" class="active">Accueil</a>
+<a onclick="showPage('parcours')">Parcours</a>
+<a onclick="showPage('competences')">Compétences</a>
+<a onclick="showPage('projets')">Projets & SAE</a>
+<a onclick="showPage('profil')">À propos</a>
+</nav>
+
+<div class="nav-actions">
+<button class="icon-btn" onclick="toggleTheme()" title="Changer de thème">
+<i class="fa-solid fa-moon" id="theme-icon"></i>
+</button>
+<button class="icon-btn menu-btn" onclick="toggleMenu()">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="home" class="active">
+
+<div class="hero">
+
+<div>
+<div class="eyebrow">Portfolio étudiant · BUT GEII</div>
+
+<h1>Bonjour,<br>je suis <span class="gradient">Tim Alary.</span></h1>
+
+<p>
+Étudiant en première année de BUT Génie Électrique et Informatique Industrielle à Bordeaux.
+Je m'intéresse particulièrement à l'électronique, aux systèmes électriques et à la conception de solutions techniques.
+</p>
+
+<div class="buttons">
+<a class="btn btn-primary" onclick="showPage('projets')">
+Découvrir mes projets <i class="fa-solid fa-arrow-right"></i>
+</a>
+<a class="btn btn-secondary" onclick="showPage('parcours')">
+Mon parcours
+</a>
+</div>
+
+<div class="stats">
+<div class="stat"><strong>GEII</strong><span>Formation actuelle</span></div>
+<div class="stat"><strong>2025</strong><span>Baccalauréat</span></div>
+<div class="stat"><strong>Bordeaux</strong><span>Ville d'études</span></div>
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="float-tag tag-one"><i class="fa-solid fa-bolt"></i> Électronique</div>
+<div class="circuit"><i class="fa-solid fa-microchip"></i></div>
+<div class="float-tag tag-two"><i class="fa-solid fa-wave-square"></i> GEII</div>
+</div>
+
+</div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+
+<div class="section-heading">
+<div class="eyebrow">Formation</div>
+<h1>Mon parcours <span class="gradient">académique.</span></h1>
+<p>Les étapes de mon orientation et de mon évolution dans le domaine scientifique et technique.</p>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="date">2025 – Aujourd'hui</div>
+<h3>BUT Génie Électrique et Informatique Industrielle</h3>
+<p>
+IUT de Bordeaux. Formation autour de l'électricité, de l'électronique, de l'automatisme, de l'informatique industrielle et des systèmes embarqués.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="date">2025 – 2026</div>
+<h3>Baccalauréat général</h3>
+<p>
+Obtention du baccalauréat général avec la mention assez bien.
+Spécialités : Mathématiques et Physique-Chimie.
+</p>
+</div>
+
+</div>
+
+<div class="section-heading" style="margin-top:65px;">
+<div class="eyebrow">Objectifs</div>
+<h2>Pourquoi le GEII ?</h2>
+</div>
+
+<div class="cards">
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+<h3>Comprendre</h3>
+<p>Approfondir le fonctionnement des circuits électroniques et des composants électriques.</p>
+</div>
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+<h3>Concevoir</h3>
+<p>Imaginer et réaliser des montages électroniques répondant à des besoins concrets.</p>
+</div>
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+<h3>Progresser</h3>
+<p>Développer mes compétences techniques à travers les travaux pratiques et les projets.</p>
+</div>
+</div>
+
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+
+<div class="section-heading">
+<div class="eyebrow">Savoir-faire</div>
+<h1>Mes <span class="gradient">compétences.</span></h1>
+<p>Une présentation de mes connaissances et des domaines techniques que je découvre et développe en BUT GEII.</p>
+</div>
+
+<div class="skills-layout">
+
+<div class="skill-tabs">
+<button class="skill-tab active" onclick="showSkill('electronique',this)">Électronique</button>
+<button class="skill-tab" onclick="showSkill('electricite',this)">Électricité</button>
+<button class="skill-tab" onclick="showSkill('informatique',this)">Informatique</button>
+<button class="skill-tab" onclick="showSkill('methodes',this)">Méthodes</button>
+</div>
+
+<div class="skill-content" id="skill-content">
+<h3>Électronique</h3>
+<p>Découverte et mise en œuvre de composants et de montages électroniques analogiques.</p>
+
+<div class="skill-list">
+<div class="skill-item"><i class="fa-solid fa-wave-square"></i> Amplificateurs opérationnels</div>
+<div class="skill-item"><i class="fa-solid fa-temperature-half"></i> Capteurs analogiques</div>
+<div class="skill-item"><i class="fa-solid fa-chart-line"></i> Analyse de signaux</div>
+<div class="skill-item"><i class="fa-solid fa-microchip"></i> Composants électroniques</div>
+</div>
+</div>
+
+</div>
+
+<div class="section-heading" style="margin-top:65px;">
+<div class="eyebrow">Qualités personnelles</div>
+<h2>Ma façon de travailler.</h2>
+</div>
+
+<div class="cards">
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
+<h3>Travail en équipe</h3>
+<p>Échanger des idées, partager les tâches et avancer collectivement sur un projet.</p>
+</div>
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+<h3>Curiosité</h3>
+<p>Chercher à comprendre le fonctionnement des systèmes et découvrir de nouvelles technologies.</p>
+</div>
+<div class="card">
+<div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+<h3>Organisation</h3>
+<p>Structurer les différentes étapes d'un travail et respecter les objectifs fixés.</p>
+</div>
+</div>
+
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+
+<div class="section-heading">
+<div class="eyebrow">Réalisations techniques</div>
+<h1>Mes projets <span class="gradient">& SAE.</span></h1>
+<p>Des réalisations qui me permettent de mettre en pratique les notions étudiées pendant ma formation.</p>
+</div>
+
+<div class="cards">
+
+<div class="card" onclick="openProject('aop')">
+<div class="card-icon"><i class="fa-solid fa-temperature-half"></i></div>
+<span class="pill">Électronique analogique</span>
+<h3>Thermomètre à AOP</h3>
+<p>Conception et étude d'un système de mesure de température utilisant des amplificateurs opérationnels.</p>
+<span class="more">Voir le projet <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+
+<div class="card" onclick="openProject('sae1')">
+<div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+<span class="pill">SAÉ · Électricité</span>
+<h3>Étude d'une alimentation électrique</h3>
+<p>Analyse et caractérisation d'une alimentation continue à partir de mesures électriques.</p>
+<span class="more">Voir le projet <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+
+<div class="card" onclick="openProject('sae2')">
+<div class="card-icon"><i class="fa-solid fa-house-signal"></i></div>
+<span class="pill">SAÉ · Systèmes</span>
+<h3>Gestion intelligente d'éclairage</h3>
+<p>Étude d'un système permettant de commander automatiquement un éclairage selon différentes conditions.</p>
+<span class="more">Voir le projet <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+
+<div class="card" onclick="openProject('sae3')">
+<div class="card-icon"><i class="fa-solid fa-wave-square"></i></div>
+<span class="pill">SAÉ · Mesures</span>
+<h3>Acquisition et analyse de signaux</h3>
+<p>Étude de signaux électriques, acquisition de données et interprétation des résultats.</p>
+<span class="more">Voir le projet <i class="fa-solid fa-arrow-right"></i></span>
+</div>
+
+</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:25px;">
+Les SAE présentées ici sont des exemples de présentation à adapter aux projets réellement réalisés.
+</p>
+
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+
+<div class="section-heading">
+<div class="eyebrow">Qui suis-je ?</div>
+<h1>Un peu plus <span class="gradient">sur moi.</span></h1>
+<p>Au-delà de ma formation, mes centres d'intérêt font partie de mon quotidien.</p>
+</div>
+
+<div class="profile-grid">
+
+<div class="info-box">
+<h3><i class="fa-solid fa-user" style="color:var(--accent)"></i> Informations</h3>
+<div class="info-row"><span>Nom</span><strong>Tim Alary</strong></div>
+<div class="info-row"><span>Ville</span><strong>Bordeaux</strong></div>
+<div class="info-row"><span>Formation</span><strong>BUT GEII</strong></div>
+<div class="info-row"><span>Diplôme</span><strong>Bac général</strong></div>
+<div class="info-row"><span>Résultat</span><strong>Mention assez bien</strong></div>
+</div>
+
+<div class="info-box">
+<h3><i class="fa-solid fa-heart" style="color:var(--accent)"></i> Centres d'intérêt</h3>
+<div class="info-row"><span><i class="fa-solid fa-futbol"></i> Sport</span><strong>Football</strong></div>
+<div class="info-row"><span><i class="fa-solid fa-microchip"></i> Technologie</span><strong>Électronique</strong></div>
+<div class="info-row"><span><i class="fa-solid fa-graduation-cap"></i> Sciences</span><strong>Mathématiques</strong></div>
+<div class="info-row"><span><i class="fa-solid fa-atom"></i> Sciences</span><strong>Physique</strong></div>
+</div>
+
+</div>
+
+<div style="margin-top:35px;background:var(--surface);padding:30px;border-radius:18px;border:1px solid var(--border);">
+<h2 style="margin-bottom:15px;">Mon état d'esprit</h2>
+<p style="color:var(--muted);line-height:1.9;">
+J'aime apprendre en pratiquant, comprendre comment les objets qui nous entourent fonctionnent et trouver des solutions aux problèmes techniques. Le BUT GEII représente pour moi une occasion de développer mes connaissances et de découvrir différents domaines de l'ingénierie.
+</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 · Tim Alary · Portfolio BUT GEII</p>
+<p style="margin-top:8px;">Électronique · Électricité · Informatique industrielle</p>
+</footer>
+
+<!-- MODALES DES PROJETS -->
+
+<div class="modal" id="project-modal" onclick="if(event.target===this)closeProject()">
+<div class="modal-content">
+<button class="close" onclick="closeProject()">&times;</button>
+<div id="project-details"></div>
+</div>
+</div>
+
+<script>
+
+function showPage(id) {
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+
+    const links=document.querySelectorAll('.nav-links a');
+    const pages=['home','parcours','competences','projets','profil'];
+    links[pages.indexOf(id)]?.classList.add('active');
+
+    document.getElementById('nav').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu() {
+    document.getElementById('nav').classList.toggle('open');
+}
+
+function toggleTheme() {
+    const body=document.body;
+    const dark=body.getAttribute('data-theme')==='light';
+
+    body.setAttribute('data-theme',dark?'dark':'light');
+
+    document.getElementById('theme-icon').className=
+        dark?'fa-solid fa-moon':'fa-solid fa-sun';
+}
+
+const skills={
+    electronique:{
+        title:'Électronique',
+        description:'Découverte et mise en œuvre de composants et de montages électroniques analogiques.',
+        items:['Amplificateurs opérationnels','Capteurs analogiques','Analyse de signaux','Composants électroniques']
+    },
+    electricite:{
+        title:'Électricité',
+        description:'Étude des grandeurs électriques et analyse du comportement des circuits.',
+        items:['Tension et courant','Loi d’Ohm','Circuits continus','Mesures au multimètre']
+    },
+    informatique:{
+        title:'Informatique',
+        description:'Initiation à la programmation et aux outils numériques utilisés en GEII.',
+        items:['Algorithmique','Programmation','Outils de simulation','Traitement de données']
+    },
+    methodes:{
+        title:'Méthodes de travail',
+        description:'Organisation et démarche de résolution de problèmes techniques.',
+        items:['Travail en équipe','Analyse de problèmes','Recherche documentaire','Compte rendu technique']
+    }
+};
+
+function showSkill(key,button) {
+    document.querySelectorAll('.skill-tab').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+
+    const skill=skills[key];
+
+    document.getElementById('skill-content').innerHTML=`
+        <h3>${skill.title}</h3>
+        <p>${skill.description}</p>
+        <div class="skill-list">
+        ${skill.items.map(item=>`
+            <div class="skill-item">
+                <i class="fa-solid fa-check"></i>${item}
+            </div>`).join('')}
+        </div>`;
+}
+
+const projects={
+    aop:{
+        title:'Thermomètre à amplificateurs opérationnels',
+        category:'Électronique analogique',
+        intro:'Ce projet consiste à étudier et concevoir un thermomètre électronique à partir d\'un capteur de température et de plusieurs amplificateurs opérationnels.',
+        objectives:[
+            'Comprendre le fonctionnement du capteur de température.',
+            'Étudier le conditionnement du signal analogique.',
+            'Utiliser des amplificateurs opérationnels.',
+            'Observer et interpréter les tensions de sortie.',
+            'Vérifier le fonctionnement du montage par des mesures.'
+        ],
+        skills:['Électronique analogique','Amplificateurs opérationnels','Mesures électriques','Analyse de signaux'],
+        result:'Ce travail permet de comprendre comment une grandeur physique, la température, peut être convertie en une information électrique exploitable.'
+    },
+    sae1:{
+        title:'Étude d’une alimentation électrique',
+        category:'SAÉ · Électricité',
+        intro:'Cette étude porte sur le fonctionnement d’une alimentation électrique et sur la caractérisation de ses grandeurs de sortie.',
+        objectives:[
+            'Identifier les différentes parties d’une alimentation.',
+            'Étudier les tensions et les courants.',
+            'Effectuer des mesures avec les appareils adaptés.',
+            'Comparer les valeurs théoriques et expérimentales.',
+            'Présenter les résultats obtenus.'
+        ],
+        skills:['Mesures électriques','Analyse de circuits','Travail expérimental','Rédaction technique'],
+        result:'L’étude permet de mieux comprendre le comportement d’une alimentation et les caractéristiques d’un circuit électrique.'
+    },
+    sae2:{
+        title:'Gestion intelligente d’éclairage',
+        category:'SAÉ · Systèmes électriques',
+        intro:'L’objectif de ce projet fictif est d’étudier un dispositif de commande d’éclairage en fonction de conditions extérieures.',
+        objectives:[
+            'Définir le fonctionnement attendu du système.',
+            'Étudier les composants de commande.',
+            'Analyser le rôle des capteurs.',
+            'Établir une logique de fonctionnement.',
+            'Vérifier les différentes situations de commande.'
+        ],
+        skills:['Logique de commande','Capteurs','Électricité','Organisation de projet'],
+        result:'Le projet permet d’aborder la commande automatisée et les interactions entre capteurs et actionneurs.'
+    },
+    sae3:{
+        title:'Acquisition et analyse de signaux',
+        category:'SAÉ · Mesures et instrumentation',
+        intro:'Ce projet fictif consiste à observer différents signaux électriques et à exploiter les mesures obtenues.',
+        objectives:[
+            'Identifier les caractéristiques d’un signal.',
+            'Utiliser les appareils de mesure adaptés.',
+            'Observer des signaux à l’oscilloscope.',
+            'Comparer différentes formes de signaux.',
+            'Interpréter les résultats expérimentaux.'
+        ],
+        skills:['Oscilloscope','Mesures','Analyse de signaux','Instrumentation'],
+        result:'Cette étude développe la compréhension des signaux électriques et des méthodes de mesure utilisées en électronique.'
+    }
+};
+
+function openProject(key) {
+    const p=projects[key];
+
+    document.getElementById('project-details').innerHTML=`
+        <div class="eyebrow">${p.category}</div>
+        <h2>${p.title}</h2>
+        <p>${p.intro}</p>
+
+        <h3>Objectifs du projet</h3>
+        <ul>${p.objectives.map(x=>`<li>${x}</li>`).join('')}</ul>
+
+        <h3>Compétences mobilisées</h3>
+        <div class="project-details">
+        ${p.skills.map(x=>`<div class="detail"><strong>COMPÉTENCE</strong>${x}</div>`).join('')}
+        </div>
+
+        <h3>Bilan</h3>
+        <p>${p.result}</p>
+    `;
+
+    document.getElementById('project-modal').classList.add('show');
+}
+
+function closeProject() {
+    document.getElementById('project-modal').classList.remove('show');
+}
+
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeProject();
+});
+
+</script>
+
+</body>
+</html>
+
